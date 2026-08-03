@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="KAGE VP — премиальная витрина игровых поинтов с мгновенной цифровой доставкой.">
+  <meta name="theme-color" content="#08080b">
+  <title>KAGE VP — Игровые поинты нового уровня</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=26">
+  <script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js" defer></script>
+  <script src="app.js?v=27" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <div class="intro" id="intro" role="dialog" aria-label="Кинематографичное вступление" aria-modal="true">
+    <button class="intro-skip" id="introSkip" type="button">Пропустить <span>↗</span></button>
+    <div class="intro-grid" aria-hidden="true"></div>
+    <p class="intro-kicker">影 · SHADOW PROTOCOL</p>
+    <div class="intro-mark" aria-hidden="true">K</div>
+    <div class="katana katana-left" aria-hidden="true">
+      <span class="katana-blade"></span><span class="katana-guard"></span><span class="katana-handle"></span>
+    </div>
+    <div class="katana katana-right" aria-hidden="true">
+      <span class="katana-blade"></span><span class="katana-guard"></span><span class="katana-handle"></span>
+    </div>
+    <div class="slash" aria-hidden="true"></div>
+    <div class="flash" aria-hidden="true"></div>
+    <div class="intro-smoke smoke-a" aria-hidden="true"></div><div class="intro-smoke smoke-b" aria-hidden="true"></div>
+    <div class="intro-panel panel-top" aria-hidden="true"></div><div class="intro-panel panel-bottom" aria-hidden="true"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="logo" href="#top" aria-label="KAGE VP, на главную">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 7h32L28 24l12 17H8l12-17L8 7Z"/><path d="m20 24 8 0M24 13v22"/></svg>
+      <span>KAGE<small>VP</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <a href="#advantages">Преимущества</a><a href="#catalog">Пакеты</a><a href="#skins">Коллекции</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="replay-intro" id="replayIntro" type="button" aria-label="Повторить анимацию с катанами" title="Повторить интро">↻ <span>REPLAY</span></button>
+      <button class="effects-toggle" id="effectsToggle" type="button" aria-pressed="true" aria-label="Выключить визуальные эффекты">
+        <span class="effects-dot"></span><span class="effects-text">Visual Effects</span><small>ON</small>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <a class="header-cta" href="#catalog">Купить VP <span>↗</span></a>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+      <a href="#advantages">Преимущества</a><a href="#catalog">Пакеты VP</a><a href="#skins">Коллекции</a><a href="#process">Как купить</a><a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-cinematic-video" id="heroCinematic" aria-hidden="true">
+        <div class="hero-video-poster"></div>
+        <video id="heroVideo" muted loop playsinline preload="metadata" poster="assets/cinematics/npe.jpg" aria-label="Локальная фоновая нарезка VALORANT"><source src="assets/cinematics/hero-cut.mp4" type="video/mp4"></video>
+        <div class="hero-video-grade"></div><div class="hero-video-grain"></div>
+        <span class="hero-video-label" id="heroVideoLabel">VALORANT // AGENT ARRIVAL</span>
+      </div>
+      <div class="hero-bg" aria-hidden="true">
+        <div class="sun-disc"></div><div class="mountain mountain-a"></div><div class="mountain mountain-b"></div>
+        <div class="pagoda"><i></i><i></i><i></i><b></b></div>
+        <div class="hero-beam"></div><div class="fog fog-one"></div><div class="fog fog-two"></div>
+      </div>
+      <div class="japanese-rail" aria-hidden="true">影のポイント · 即時配達 · 安全な取引</div>
+      <div class="hero-content container">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span>01</span> НОВАЯ ЭРА ПОПОЛНЕНИЙ</p>
+          <h1 class="hero-title" aria-label="Войди в игру. Оставь свой след.">
+            <span class="title-line"><i>ВОЙДИ В</i></span>
+            <span class="title-line accent"><i>ИГРУ.</i></span>
+            <span class="title-line"><i>ОСТАВЬ СЛЕД.</i></span>
+          </h1>
+          <p class="hero-lead reveal">Игровые поинты с мгновенной выдачей. Без ожидания. Без компромиссов. Только твоя следующая победа.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary magnetic" href="#catalog"><span>Купить Valorant Points</span><b>↗</b></a>
+            <a class="btn btn-ghost magnetic" href="#catalog"><span>Посмотреть цены</span><b>↓</b></a>
+          </div>
+          <div class="trust-row reveal">
+            <div><strong>4.9</strong><span>Рейтинг<br>покупателей</span></div>
+            <div><strong>&lt; 60с</strong><span>Средняя<br>выдача</span></div>
+            <div><strong>24/7</strong><span>Поддержка<br>онлайн</span></div>
+          </div>
+        </div>
+        <div class="hero-art reveal cinematic-hud" id="heroArt" aria-hidden="true">
+          <div class="hud-frame"><i></i><i></i><i></i><i></i></div>
+          <div class="hud-agent">V</div>
+          <div class="floating-card card-status"><span class="live-dot"></span><small>CINEMATIC FEED</small><strong>SCENE <b id="sceneNumber">01</b><br>ONLINE</strong></div>
+          <div class="floating-card card-delivery"><small>DELIVERY</small><strong>00:47</strong><span>SECONDS</span></div>
+        </div>
+      </div>
+      <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="signal-strip" aria-label="Ключевые гарантии">
+      <div class="marquee-track"><span>МГНОВЕННАЯ ВЫДАЧА</span><b>◆</b><span>БЕЗОПАСНАЯ ОПЛАТА</span><b>◆</b><span>ПОДДЕРЖКА 24/7</span><b>◆</b><span>ЛУЧШИЕ ЦЕНЫ</span><b>◆</b><span>МГНОВЕННАЯ ВЫДАЧА</span><b>◆</b><span>БЕЗОПАСНАЯ ОПЛАТА</span></div>
+    </section>
+
+    <section class="section advantages" id="advantages">
+      <div class="container">
+        <div class="section-head reveal"><div><p class="eyebrow"><span>02</span> ПРЕИМУЩЕСТВО KAGE</p><h2>ТОЧНОСТЬ.<br><em>СКОРОСТЬ.</em> КОНТРОЛЬ.</h2></div><p>Каждый этап покупки отточен до идеала — от выбора пакета до получения кода.</p></div>
+        <div class="bento-grid">
+          <article class="feature-card feature-wide reveal tilt-card"><span class="card-index">01</span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M36 4 14 36h17l-3 24 22-34H33l3-22Z"/></svg><h3>Моментальная выдача</h3><p>Код приходит сразу после подтверждения платежа. Среднее время — меньше минуты.</p><div class="speed-meter"><i></i><span>0.47 sec</span></div></article>
+          <article class="feature-card reveal tilt-card"><span class="card-index">02</span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 29V16l20-9 20 9v13c0 14-8 24-20 29-12-5-20-15-20-29Z"/><path d="m23 31 6 6 13-14"/></svg><h3>Защищённая оплата</h3><p>Современное шифрование и безопасная обработка транзакций.</p></article>
+          <article class="feature-card reveal tilt-card"><span class="card-index">03</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c8 7 12 15 12 24S40 49 32 56c-8-7-12-15-12-24S24 15 32 8Z"/></svg><h3>Поддержка 24/7</h3><p>Живые специалисты отвечают в любое время суток.</p></article>
+          <article class="feature-card feature-red reveal tilt-card"><span class="card-index">04</span><div class="big-number">12K+</div><h3>Довольных игроков</h3><p>Нас выбирают за скорость, прозрачность и человеческий сервис.</p></article>
+          <article class="feature-card feature-wide reveal tilt-card"><span class="card-index">05</span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 48 23 33l10 8 23-27"/><path d="M42 14h14v14"/></svg><h3>Цена без сюрпризов</h3><p>Финальная сумма видна сразу. Никаких скрытых комиссий на последнем шаге.</p><div class="mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalog">
+      <div class="catalog-orbit" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head reveal"><div><p class="eyebrow"><span>03</span> КАТАЛОГ VP</p><h2>ВЫБЕРИ СВОЙ<br><em>АРСЕНАЛ</em></h2></div><p>Все пакеты активируются в поддерживаемом регионе. Выберите нужный объём — остальное сделаем мы.</p></div>
+        <div class="region-switch reveal"><button class="active" type="button">RU / CIS</button><button type="button">EU</button><span>Регион активации</span></div>
+        <div class="vp-grid" id="vpGrid"></div>
+      </div>
+    </section>
+
+    <section class="section skins" id="skins">
+      <div class="container">
+        <div class="section-head reveal"><div><p class="eyebrow"><span>04</span> INTERACTIVE SHOWCASE</p><h2>ОРУЖИЕ,<br>КОТОРОЕ <em>ОЖИВАЕТ</em></h2></div><p>Настоящие интерактивные 3D-модели Sketchfab. Наведите курсор и двигайте им по карточке — камера плавно обойдёт оружие. Модели подгружаются только рядом с экраном.</p></div>
+        <div class="sketchfab-grid" id="sketchfabGrid"></div>
+        <p class="legal-note reveal">Рендеры основаны на моделях Sketchfab с указанием авторов и лицензий. Riot Games не поддерживает и не спонсирует этот проект.</p>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="section-head reveal"><div><p class="eyebrow"><span>06</span> БЫСТРЫЙ СТАРТ</p><h2>ЧЕТЫРЕ ШАГА.<br><em>ОДНА МИНУТА.</em></h2></div></div>
+        <div class="timeline">
+          <div class="timeline-progress" aria-hidden="true"><i></i></div>
+          <article class="step reveal"><b>01</b><span class="step-icon">選</span><h3>Выберите пакет</h3><p>Найдите подходящий объём VP в каталоге.</p></article>
+          <article class="step reveal"><b>02</b><span class="step-icon">払</span><h3>Оплатите</h3><p>Используйте удобный и безопасный способ.</p></article>
+          <article class="step reveal"><b>03</b><span class="step-icon">受</span><h3>Получите код</h3><p>Код появится на экране сразу после оплаты.</p></article>
+          <article class="step reveal"><b>04</b><span class="step-icon">勝</span><h3>Войдите в игру</h3><p>Активируйте код и создайте свой момент.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="payments">
+      <div class="container payments-inner reveal">
+        <div><p class="eyebrow"><span>07</span> ГИБКАЯ ОПЛАТА</p><h2>ПЛАТИ<br><em>КАК УДОБНО</em></h2></div>
+        <div class="payment-grid">
+          <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M5 20h38M12 31h9"/></svg><span>Банковские карты</span></div>
+          <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 7h15c6 0 9 3 9 8 0 4-2 7-6 8 5 1 7 4 7 8 0 7-5 10-13 10H17V7Z"/><path d="M11 14h8m-8 20h8M25 3v42m7-42v42"/></svg><span>Криптовалюта</span></div>
+          <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 14h31a5 5 0 0 1 5 5v19H12a5 5 0 0 1-5-5V14Z"/><path d="M7 14 33 7v7m2 11h8"/></svg><span>Электронные кошельки</span></div>
+          <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 14v20m-7-13h14"/></svg><span>Другие способы</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="reviews">
+      <div class="container">
+        <div class="section-head reveal"><div><p class="eyebrow"><span>08</span> ГОЛОСА ИГРОКОВ</p><h2>ПРОВЕРЕНО<br><em>СООБЩЕСТВОМ</em></h2></div><div class="slider-controls"><button id="reviewPrev" type="button" aria-label="Предыдущий отзыв">←</button><button id="reviewNext" type="button" aria-label="Следующий отзыв">→</button></div></div>
+        <div class="review-stage reveal" id="reviewStage" tabindex="0" aria-label="Отзывы покупателей. Используйте стрелки влево и вправо" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-title reveal"><p class="eyebrow"><span>09</span> БАЗА ЗНАНИЙ</p><h2>ЕСТЬ<br><em>ВОПРОСЫ?</em></h2><p>Если ответа нет здесь — поддержка всегда на связи.</p><a href="mailto:support@kage-vp.demo">Написать в поддержку ↗</a></div>
+        <div class="accordion reveal" id="accordion">
+          <details open><summary>Как быстро я получу код?<span>+</span></summary><div><p>Обычно код появляется на экране в течение 30–60 секунд после подтверждения платежа.</p></div></details>
+          <details><summary>Для каких регионов подходят пакеты?<span>+</span></summary><div><p>Регион указан на каждой карточке. Перед покупкой убедитесь, что он совпадает с регионом вашего аккаунта.</p></div></details>
+          <details><summary>Нужно ли передавать пароль от аккаунта?<span>+</span></summary><div><p>Нет. Мы никогда не запрашиваем пароль. Для активации используется цифровой код.</p></div></details>
+          <details><summary>Можно ли вернуть цифровой код?<span>+</span></summary><div><p>Неактивированный код можно проверить через поддержку. После активации цифровой товар возврату не подлежит.</p></div></details>
+          <details><summary>Это официальный магазин Riot Games?<span>+</span></summary><div><p>Нет. Это независимый демонстрационный интерфейс, не связанный и не аффилированный с Riot Games.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="final-symbol" aria-hidden="true">影</div>
+      <div class="container reveal"><p>ГОТОВ К СЛЕДУЮЩЕМУ РАУНДУ?</p><h2>ВОЙДИ В ИГРУ.<br><em>ПРЯМО СЕЙЧАС.</em></h2><a class="btn btn-primary magnetic" href="#catalog"><span>Выбрать пакет VP</span><b>↗</b></a></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 7h32L28 24l12 17H8l12-17L8 7Z"/><path d="m20 24 8 0M24 13v22"/></svg><span>KAGE<small>VP</small></span></a><p>Цифровой магазин нового поколения.<br>Скорость достойна победы.</p></div>
+      <div><strong>Навигация</strong><a href="#catalog">Пакеты VP</a><a href="#advantages">Преимущества</a><a href="#process">Как купить</a><a href="#faq">FAQ</a></div>
+      <div><strong>Поддержка</strong><a href="mailto:support@kage-vp.demo">support@kage-vp.demo</a><a href="#faq">Центр помощи</a><a href="#">Условия продажи</a><a href="#">Конфиденциальность</a></div>
+      <div><strong>Сообщество</strong><a href="#">Telegram ↗</a><a href="#">Discord ↗</a><a href="#">VK ↗</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 KAGE VP. DEMO EXPERIENCE.</span><p>VALORANT и Riot Games являются товарными знаками Riot Games, Inc. Проект не связан с Riot Games.</p><span>MADE IN THE SHADOWS · 影</span></div>
+  </footer>
+
+  <div class="motion-dock" aria-live="polite">
+    <span class="motion-live-dot"></span>
+    <strong>ANIMATIONS LIVE</strong>
+    <button id="replayIntroDock" type="button">Повторить интро ↗</button>
+  </div>
+
+  <dialog class="purchase-modal" id="purchaseModal">
+    <form method="dialog" id="purchaseForm">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+      <p class="eyebrow"><span>ORDER</span> ЗАЩИЩЁННАЯ ПОКУПКА</p>
+      <h2>ВАШ ПАКЕТ</h2>
+      <div class="selected-product" id="selectedProduct"></div>
+      <label>Электронная почта<input type="email" name="email" required placeholder="player@example.com" autocomplete="email"></label>
+      <label>Регион<select name="region" required><option>RU / CIS</option><option>EU</option></select></label>
+      <label class="agreement"><input type="checkbox" required><span>Я проверил регион аккаунта и согласен с условиями цифровой доставки.</span></label>
+      <button class="btn btn-primary full" type="submit"><span>Перейти к оплате</span><b>↗</b></button>
+      <small>Демонстрационный режим — реальные платежи не проводятся.</small>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
